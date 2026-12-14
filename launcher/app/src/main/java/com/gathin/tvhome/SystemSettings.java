@@ -68,6 +68,19 @@ final class SystemSettings {
     }
 
     /**
+     * The TV's own sound page where the firmware has one: MediaTek's SoundActivity (Sound Style, Basic
+     * settings, Speakers, eARC, Downmix, Dialog Enhancer) answers android.settings.oem.SOUND_SETTINGS.
+     * The standard action lands on Display & Sound instead, half of it display.
+     */
+    static Intent soundIntent(Context context) {
+        Intent oem = new Intent(ACTION_OEM_SOUND_SETTINGS);
+        if (context.getPackageManager().resolveActivity(oem, PackageManager.MATCH_DEFAULT_ONLY) != null) return oem;
+        return intent(context, Settings.ACTION_SOUND_SETTINGS);
+    }
+
+    private static final String ACTION_OEM_SOUND_SETTINGS = "android.settings.oem.SOUND_SETTINGS";
+
+    /**
      * The TV's display or picture settings. On Xiaomi sets, the AOSP DISPLAY_SETTINGS action resolves to
      * an empty stub in DroidTvSettings; prefer Xiaomi's own PictureActivity where installed.
      */
