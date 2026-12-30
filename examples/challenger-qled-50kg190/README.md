@@ -26,13 +26,17 @@ Hardware and debloat notes for the 50-inch QLED set Challenger sells in Colombia
   `com.google.android.tungsten.setupwraith`: on some Google TV builds the network belongs to it. Here the
   TV stayed online through the disable and the reboot. Turning setupwraith back on hands it Home, so run
   `cmd package set-home-activity` for the launcher afterwards.
-- **Settings key.** On this unit the remote's Settings button arrives as scancode 240; the launcher's own
-  panel opens when `HOME_KEY_SERVICE=1` and that scancode is in `settings_key_scancodes` before
-  `launcher/build-and-install.sh` installs it. The plan is in `docs/launcher.md`.
-- **The launcher.** Installed with `launcher/build-and-install.sh`; the stock
-  `com.google.android.apps.tv.launcherx` stayed disabled through the reboot.
+- **Stock launcher kept.** This unit ran the reference launcher first, but its key helper stopped answering
+  the remote's Settings button and the programmed app buttons opened the original apps instead. Going back
+  to the stock `com.google.android.apps.tv.launcherx` as Home restored the Settings button, the app buttons
+  and the stock dashboard quick settings, checked from the real remote after a reboot.
+- **Ads on the stock home.** `com.mediatek.tv.launcher.partner` and the Android 14 ad services
+  (`com.android.adservices.api`, `com.android.ondevicepersonalization.services`,
+  `com.android.federatedcompute.services`) are off, as in the Siragon list on this board. The
+  recommendation rows an installed app publishes itself (Prime Video's row, for example) are that app's
+  own content and stay unless the app itself is disabled.
 
-`debloat.txt` is the list: 9 packages. Its Undo line is the way back:
+`debloat.txt` is the list: 14 packages. Its Undo line is the way back:
 
 ```sh
 TV_HOST=<tv ip> tools/restore.sh examples/challenger-qled-50kg190/debloat.txt com.google.android.apps.tv.launcherx
